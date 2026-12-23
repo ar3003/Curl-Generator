@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.0 (unreleased)
+## 1.0.0 (2026-12-23)
 
 - Generate multiline or compact Bash curl commands from HttpRequestMessage.
 - Support synchronous and asynchronous conversion, optional logging and body omission.
