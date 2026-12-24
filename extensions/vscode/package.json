@@ -1,0 +1,104 @@
+{
+  "name": "curlgenerator",
+  "displayName": "cUrlGenerator – Copy as cURL",
+  "publisher": "ar3003",
+  "version": "1.0.0",
+  "description": "Copy a paused C# HttpRequestMessage as a Bash curl command. Includes four C# snippets.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ar3003/Curl-Generator.git"
+  },
+  "homepage": "https://github.com/ar3003/Curl-Generator",
+  "bugs": {
+    "url": "https://github.com/ar3003/Curl-Generator/issues"
+  },
+  "icon": "icon.png",
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "categories": [
+    "Debuggers",
+    "Snippets"
+  ],
+  "keywords": [
+    "curl",
+    "http",
+    "C#",
+    "HttpRequestMessage"
+  ],
+  "files": ["extension.js", "request.js", "snippets.json", "icon.png", "LICENSE"],
+  "main": "./extension.js",
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    }
+  },
+  "contributes": {
+    "snippets": [
+      {
+        "language": "csharp",
+        "path": "./snippets.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "curlgenerator.pretty",
+        "title": "Copy as cURL",
+        "category": "cUrlGenerator",
+        "enablement": "debugState == stopped && editorLangId == csharp"
+      },
+      {
+        "command": "curlgenerator.compact",
+        "title": "Copy as cURL (Single Line)",
+        "category": "cUrlGenerator",
+        "enablement": "debugState == stopped && editorLangId == csharp"
+      },
+      {
+        "command": "curlgenerator.headers",
+        "title": "Copy as cURL (Without Body)",
+        "category": "cUrlGenerator",
+        "enablement": "debugState == stopped && editorLangId == csharp"
+      },
+      {
+        "command": "curlgenerator.redact",
+        "title": "Copy as cURL (Hide Credentials)",
+        "category": "cUrlGenerator",
+        "enablement": "debugState == stopped && editorLangId == csharp"
+      }
+    ],
+    "submenus": [
+      {
+        "id": "curlgenerator.menu",
+        "label": "cUrlGenerator"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "submenu": "curlgenerator.menu",
+          "when": "editorLangId == csharp && debugState == stopped",
+          "group": "debug@1"
+        }
+      ],
+      "curlgenerator.menu": [
+        {
+          "command": "curlgenerator.pretty",
+          "group": "copy@0"
+        },
+        {
+          "command": "curlgenerator.compact",
+          "group": "copy@1"
+        },
+        {
+          "command": "curlgenerator.headers",
+          "group": "copy@2"
+        },
+        {
+          "command": "curlgenerator.redact",
+          "group": "copy@3"
+        }
+      ]
+    }
+  }
+}

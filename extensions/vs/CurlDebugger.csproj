@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <RootNamespace>CurlDebugger</RootNamespace>
+    <PublicDir>$(VSRoot)/Common7/IDE/PublicAssemblies</PublicDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Design" />
+    <Reference Include="Microsoft.VisualStudio.Shell.15.0" HintPath="$(PublicDir)/Microsoft.VisualStudio.Shell.15.0.dll" Private="false" />
+    <Reference Include="Microsoft.VisualStudio.Shell.Framework" HintPath="$(PublicDir)/Microsoft.VisualStudio.Shell.Framework.dll" Private="false" />
+    <Reference Include="Microsoft.VisualStudio.Interop" HintPath="$(PublicDir)/Microsoft.VisualStudio.Interop.dll" Private="false" />
+    <Reference Include="Microsoft.VisualStudio.Threading" HintPath="$(PublicDir)/Microsoft.VisualStudio.Threading.17.x/Microsoft.VisualStudio.Threading.dll" Private="false" />
+    <Reference Include="Microsoft.Bcl.AsyncInterfaces" HintPath="$(PublicDir)/Microsoft.Bcl.AsyncInterfaces.dll" Private="false" />
+    <Reference Include="System.Threading.Tasks.Extensions" HintPath="$(PublicDir)/System.Threading.Tasks.Extensions.dll" Private="false" />
+    <EmbeddedResource Include="obj/VSPackage.resources" LogicalName="VSPackage.resources" />
+  </ItemGroup>
+</Project>

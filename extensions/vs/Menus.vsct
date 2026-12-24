@@ -1,0 +1,46 @@
+<CommandTable xmlns="http://schemas.microsoft.com/VisualStudio/2005-10-18/CommandTable">
+  <Extern href="stdidcmd.h" />
+  <Extern href="vsshlids.h" />
+  <Commands package="package">
+    <Menus>
+      <Menu guid="commands" id="menu" priority="0x100" type="Menu">
+        <Parent guid="commands" id="rootGroup"/>
+        <Strings><ButtonText>cUrlGenerator</ButtonText></Strings>
+      </Menu>
+    </Menus>
+    <Groups>
+      <Group guid="commands" id="rootGroup" priority="0x500"><Parent guid="guidSHLMainMenu" id="IDM_VS_CTXT_CODEWIN"/></Group>
+      <Group guid="commands" id="items" priority="0x100"><Parent guid="commands" id="menu"/></Group>
+    </Groups>
+    <Buttons>
+      <Button guid="commands" id="mode0" priority="0x100" type="Button">
+        <Parent guid="commands" id="items"/>
+        <Strings><ButtonText>Copy as cURL</ButtonText></Strings>
+      </Button>
+      <Button guid="commands" id="mode1" priority="0x101" type="Button">
+        <Parent guid="commands" id="items"/>
+        <Strings><ButtonText>Copy as cURL (Single Line)</ButtonText></Strings>
+      </Button>
+      <Button guid="commands" id="mode2" priority="0x102" type="Button">
+        <Parent guid="commands" id="items"/>
+        <Strings><ButtonText>Copy as cURL (Without Body)</ButtonText></Strings>
+      </Button>
+      <Button guid="commands" id="mode3" priority="0x103" type="Button">
+        <Parent guid="commands" id="items"/>
+        <Strings><ButtonText>Copy as cURL (Hide Credentials)</ButtonText></Strings>
+      </Button>
+    </Buttons>
+  </Commands>
+  <Symbols>
+    <GuidSymbol name="package" value="{97af11c2-078f-48ff-a061-27ed554de714}" />
+    <GuidSymbol name="commands" value="{ce65faf4-b56a-4f97-b076-f00a752f4d36}">
+      <IDSymbol name="rootGroup" value="0x1000"/>
+      <IDSymbol name="menu" value="0x1001"/>
+      <IDSymbol name="items" value="0x1002"/>
+      <IDSymbol name="mode0" value="0x0200"/>
+      <IDSymbol name="mode1" value="0x0201"/>
+      <IDSymbol name="mode2" value="0x0202"/>
+      <IDSymbol name="mode3" value="0x0203"/>
+    </GuidSymbol>
+  </Symbols>
+</CommandTable>

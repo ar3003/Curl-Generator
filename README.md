@@ -57,15 +57,17 @@ curl --globoff -X 'POST' \
 
 Use absolute URLs and Bash (including Git Bash). Only headers already present on the message are visible. Client defaults, cookies and changes made later by handlers are outside this snapshot. curl computes Content-Length. Reading the body can buffer it in memory. Use UTF-8 text and skip binary or large uploads.
 
-## Optional editor snippets
+## Editor extensions
 
 Open the Visual Studio VSIX for Visual Studio 2022 or 2026 x64. In VS Code use **Extensions → Install from VSIX** with the VS Code package.
+
+At a breakpoint, select the request variable in the C# editor and right-click **cUrlGenerator → Copy as cURL**. No library installation is required for debugger commands. Use **Without Body** for non-StringContent requests. See the [extension guide](https://github.com/ar3003/Curl-Generator/blob/main/extensions/README.md) for limitations.
 
 In an empty C# file, expand `curlclass` once if you need the standalone source. Skip this step if you installed the NuGet package. Inside a method use `curlgen`, `curlasync` or `curlcompact`. Replace `request` with your variable. Use Tab twice in Visual Studio or select the completion in VS Code. Snippets insert code. The application generates the command at runtime.
 
 ## Build and test
 
-On Windows with PowerShell 7 and the .NET 10 SDK, run the following from the repository root.
+On Windows with PowerShell 7, the .NET 10 SDK, Node.js 22+ and the Visual Studio 2022 extension development workload, run the following from the repository root.
 
 ```powershell
 ./build.ps1

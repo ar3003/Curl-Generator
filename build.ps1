@@ -20,7 +20,8 @@ try {
     Invoke-CheckedCommand dotnet run --project samples/Example.csproj -c Release --no-build
     Invoke-CheckedCommand dotnet pack src/cUrlGenerator.csproj -c Release --no-build -o artifacts
     Copy-Item src/CurlGenerator.cs artifacts/
-    & ./extensions/Build.ps1
+    # NuGet releases only need the library and must not invoke npm tooling.
+    if (!$ReleaseTag) { & ./extensions/Build.ps1 }
 } finally {
     Pop-Location
 }
