@@ -3,12 +3,12 @@
     <TargetFrameworks>net462;netstandard2.1</TargetFrameworks>
     <RootNamespace>cUrlGenerator</RootNamespace>
     <PackageId>HttpRequestMessage.ToCurl</PackageId>
-    <Version>1.0.0</Version>
+    <Version>1.0.1</Version>
     <Authors>A-Rahmati</Authors>
     <Copyright>Copyright (c) 2026 A-Rahmati</Copyright>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageIcon>icon.png</PackageIcon>
-    <PackageTags>curl;HttpRequestMessage;HttpClient;debugging;http;extensions</PackageTags>
+    <PackageTags>cUrlGenerator;curl;HttpRequestMessage;HttpClient;debugging;http;extensions</PackageTags>
     <RepositoryType>git</RepositoryType>
     <RepositoryUrl>https://github.com/ar3003/Curl-Generator</RepositoryUrl>
     <PackageProjectUrl>$(RepositoryUrl)</PackageProjectUrl>

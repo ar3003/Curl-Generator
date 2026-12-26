@@ -5,13 +5,35 @@
 [![Downloads](https://img.shields.io/nuget/dt/HttpRequestMessage.ToCurl.svg)](https://www.nuget.org/packages/HttpRequestMessage.ToCurl)
 [![MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/ar3003/Curl-Generator/blob/main/LICENSE)
 
-Turn an HTTP request into a Bash curl command with one line of C#. Inspect it in the debugger before sending the request. No third-party runtime packages or IDE extensions are required.
+Turn a C# `HttpRequestMessage` into a Bash curl command. Copy it at a breakpoint or generate it in your application. Neither method sends the request.
 
-```csharp
-var curl = await request.ToCurlAsync();
-```
+![C# request.ToCurlAsync() and the equivalent GET command in Bash, shown on one line](https://raw.githubusercontent.com/ar3003/Curl-Generator/main/assets/request-to-curl.png)
 
-## Install
+The default output spans multiple lines. Use `await request.ToCurlAsync(pretty: false)` for the compact form shown above.
+
+## Choose your installation
+
+| What you want to do | Install | Where to find it |
+| --- | --- | --- |
+| Copy from Visual Studio 2022 or 2026 x64 | [Visual Studio extension](https://marketplace.visualstudio.com/items?itemName=ar3003.CurlGeneratorVS) | **Extensions → Manage Extensions** · Search for `cUrlGenerator` |
+| Copy from VS Code | [VS Code extension](https://marketplace.visualstudio.com/items?itemName=ar3003.curlgenerator) | **Extensions** (`Ctrl+Shift+X`) · Search for `@id:ar3003.curlgenerator` |
+| Generate curl in C# code | [HttpRequestMessage.ToCurl on NuGet](https://www.nuget.org/packages/HttpRequestMessage.ToCurl) | Right-click the project → **Manage NuGet Packages → Browse** · Select `nuget.org` and search for `HttpRequestMessage.ToCurl` |
+
+## Copy as cURL while debugging
+
+The extensions work without adding a package or changing your application. In VS Code, use the Microsoft C# extension in a trusted workspace.
+
+1. Pause at a breakpoint after creating the request. Select the stack frame that contains it.
+2. Select the variable name in your C# editor, for example `request` or `this.request`.
+3. Right-click and choose **cUrlGenerator → Copy as cURL**. Paste into a text editor to review the command before running it in Bash.
+
+Choose **Single Line** for compact output, **Without Body** for streams, forms or binary data, or **Hide Credentials** to mask common authentication headers. Body capture supports standard UTF-8 `StringContent`. See the [extension guide](https://github.com/ar3003/Curl-Generator/blob/main/extensions/README.md) for debugger requirements and limits.
+
+**Before sharing** review the URL, headers and body. The default command includes credentials, and masking only covers selected headers.
+
+## Generate curl in C# with NuGet
+
+From the project directory, install the library with the .NET CLI.
 
 ```sh
 dotnet add package HttpRequestMessage.ToCurl
@@ -20,7 +42,7 @@ dotnet add package HttpRequestMessage.ToCurl
 Supports .NET Framework 4.6.2 through 4.8.1 and .NET 5+ via .NET Standard 2.1.
 For single-file use, copy [CurlGenerator.cs](https://github.com/ar3003/Curl-Generator/blob/main/src/CurlGenerator.cs) instead of installing the package. On .NET Framework, reference System.Net.Http.
 
-## Example
+### Example
 
 ```csharp
 using cUrlGenerator;
@@ -28,16 +50,14 @@ using System.Net.Http;
 using System.Text;
 ```
 
-Inside an async method, inspect `curl` in the debugger before sending the request with your existing HttpClient.
+Inside an async method, generate a command without making a network call.
 
 ```csharp
 using (var request = new HttpRequestMessage(HttpMethod.Post, "https://example.org/items"))
 {
     request.Content = new StringContent("{\"id\":42}", Encoding.UTF8, "application/json");
     var curl = await request.ToCurlAsync();
-    // Set a breakpoint here and copy the string value.
-    using (var response = await client.SendAsync(request))
-        response.EnsureSuccessStatusCode();
+    System.Console.WriteLine(curl);
 }
 ```
 
@@ -57,11 +77,7 @@ curl --globoff -X 'POST' \
 
 Use absolute URLs and Bash (including Git Bash). Only headers already present on the message are visible. Client defaults, cookies and changes made later by handlers are outside this snapshot. curl computes Content-Length. Reading the body can buffer it in memory. Use UTF-8 text and skip binary or large uploads.
 
-## Editor extensions
-
-Open the Visual Studio VSIX for Visual Studio 2022 or 2026 x64. In VS Code use **Extensions → Install from VSIX** with the VS Code package.
-
-At a breakpoint, select the request variable in the C# editor and right-click **cUrlGenerator → Copy as cURL**. No library installation is required for debugger commands. Use **Without Body** for non-StringContent requests. See the [extension guide](https://github.com/ar3003/Curl-Generator/blob/main/extensions/README.md) for limitations.
+## C# snippets in both extensions
 
 In an empty C# file, expand `curlclass` once if you need the standalone source. Skip this step if you installed the NuGet package. Inside a method use `curlgen`, `curlasync` or `curlcompact`. Replace `request` with your variable. Use Tab twice in Visual Studio or select the completion in VS Code. Snippets insert code. The application generates the command at runtime.
 
