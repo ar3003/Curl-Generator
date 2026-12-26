@@ -1,0 +1,10 @@
+<Project>
+  <UsingTask TaskName="GenerateFileManifest" AssemblyFile="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v17.0\VSSDK\Microsoft.VisualStudio.Sdk.BuildTasks.dll" />
+  <Target Name="Build">
+    <ItemGroup>
+      <File Include="$(Stage)\*.dll;$(Stage)\*.png;$(Stage)\*.txt;$(Stage)\*.pkgdef" />
+      <File Include="$(Stage)\Snippets\*.snippet" VSIXSubPath="Snippets" />
+    </ItemGroup>
+    <GenerateFileManifest FileItems="@(File)" FileManifest="$(Stage)\files.json" NgenLocalized="false" />
+  </Target>
+</Project>

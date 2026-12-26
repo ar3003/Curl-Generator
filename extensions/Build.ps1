@@ -27,28 +27,24 @@ $items = [ordered]@{
     curlcompact = 'var curl = global::cUrlGenerator.CurlGenerator.ToCurl(request, pretty: false);'
 }
 function Write-ExtensionArchive($name, $files) {
-    $stream = [IO.File]::Create("$out/$name.vsix")
-    $zip = [IO.Compression.ZipArchive]::new($stream, 'Create')
-    try {
-        $files['[Content_Types].xml'] = @'
-<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
-  <Default Extension="vsixmanifest" ContentType="text/xml"/>
-  <Default Extension="dll" ContentType="application/octet-stream"/>
-  <Default Extension="png" ContentType="image/png"/>
-  <Default Extension="txt" ContentType="text/plain"/>
-  <Default Extension="pkgdef" ContentType="text/plain"/>
-  <Default Extension="snippet" ContentType="text/xml"/>
-</Types>
-'@
-        foreach ($file in $files.GetEnumerator()) {
-            if ($file.Value -is [IO.FileInfo]) {
-                [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, $file.Value.FullName, $file.Key) | Out-Null
-                continue
-            }
-            $writer = [IO.StreamWriter]::new($zip.CreateEntry($file.Key).Open())
-            try { $writer.Write($file.Value) } finally { $writer.Dispose() }
+    $stage = Join-Path $PSScriptRoot 'vs/obj/sdk'
+    New-Item -ItemType Directory -Force "$stage/Snippets" | Out-Null
+    foreach ($file in $files.GetEnumerator()) {
+        $path = Join-Path $stage $file.Key
+        if ($file.Value -is [IO.FileInfo]) {
+            Copy-Item -LiteralPath $file.Value.FullName -Destination $path -Force
+        } else {
+            [IO.File]::WriteAllText($path, $file.Value)
         }
-    } finally { $zip.Dispose(); $stream.Dispose() }
+    }
+
+    # Generate the installer catalog and package manifest required by Marketplace.
+    & "$vsRoot/MSBuild/Current/Bin/MSBuild.exe" "$PSScriptRoot/vs/Package.proj" "/p:Stage=$stage" /nologo
+    if ($LASTEXITCODE) { throw 'VSIX file manifest generation failed.' }
+    & "$tools/Tools/Bin/VsixUtil.exe" package -outputPath "$out/$name.vsix" `
+        -sourceManifest "$stage/extension.vsixmanifest" -files "$stage/files.json" `
+        -compressionLevel Normal -is64BitBuild
+    if ($LASTEXITCODE) { throw 'Visual Studio packaging failed.' }
 }
 
 $vs = @{
