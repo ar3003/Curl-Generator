@@ -33,6 +33,8 @@ Choose **Single Line** for compact output, **Without Body** for streams, forms o
 
 ## Generate curl in C# with NuGet
 
+Search NuGet for `cUrlGenerator` and select **HttpRequestMessage.ToCurl** by **ar3003**. The C# namespace is `cUrlGenerator`. The separate package named `CurlGenerator` belongs to another publisher.
+
 From the project directory, install the library with the .NET CLI.
 
 ```sh

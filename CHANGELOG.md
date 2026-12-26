@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.2 (2026-12-26)
+
+- Set the NuGet title to cUrlGenerator and clarify the package description and installation instructions.
+- Keep the package ID `HttpRequestMessage.ToCurl`, C# namespace, API and dependencies unchanged.
+
 ## 1.0.1 (2026-12-26)
 
 - Add a visual example, installation links and debugger instructions to the package README.

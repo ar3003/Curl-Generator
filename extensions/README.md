@@ -31,6 +31,6 @@ Use an absolute HTTP(S) URL. The debugger must allow C# function evaluation. Eva
 
 ## Snippets
 
-Use `curlclass` in an empty C# file to insert the standalone helper, or install [HttpRequestMessage.ToCurl](https://www.nuget.org/packages/HttpRequestMessage.ToCurl). Then use `curlgen`, `curlasync` or `curlcompact` in a method. These snippets are independent of debugger commands.
+Use `curlclass` in an empty C# file to insert the standalone helper, or install [cUrlGenerator on NuGet](https://www.nuget.org/packages/HttpRequestMessage.ToCurl) using the package ID `HttpRequestMessage.ToCurl` by `ar3003`. Then use `curlgen`, `curlasync` or `curlcompact` in a method. These snippets are independent of debugger commands.
 
 [Source](https://github.com/ar3003/Curl-Generator) · [Report an issue](https://github.com/ar3003/Curl-Generator/issues) · MIT · A-Rahmati
