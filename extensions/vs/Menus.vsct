@@ -29,6 +29,22 @@
         <Parent guid="commands" id="items"/>
         <Strings><ButtonText>Copy as cURL (Hide Credentials)</ButtonText></Strings>
       </Button>
+      <Button guid="commands" id="mode4" priority="0x104" type="Button">
+        <Parent guid="commands" id="items"/>
+        <Strings><ButtonText>Copy as cURL (PowerShell)</ButtonText></Strings>
+      </Button>
+      <Button guid="commands" id="mode5" priority="0x105" type="Button">
+        <Parent guid="commands" id="items"/>
+        <Strings><ButtonText>Copy as cURL (CMD)</ButtonText></Strings>
+      </Button>
+      <Button guid="commands" id="mode6" priority="0x106" type="Button">
+        <Parent guid="commands" id="items"/>
+        <Strings><ButtonText>Preview Request</ButtonText></Strings>
+      </Button>
+      <Button guid="commands" id="mode7" priority="0x107" type="Button">
+        <Parent guid="commands" id="items"/>
+        <Strings><ButtonText>Paste cURL as C#</ButtonText></Strings>
+      </Button>
     </Buttons>
   </Commands>
   <Symbols>
@@ -41,6 +57,10 @@
       <IDSymbol name="mode1" value="0x0201"/>
       <IDSymbol name="mode2" value="0x0202"/>
       <IDSymbol name="mode3" value="0x0203"/>
+      <IDSymbol name="mode4" value="0x0204"/>
+      <IDSymbol name="mode5" value="0x0205"/>
+      <IDSymbol name="mode6" value="0x0206"/>
+      <IDSymbol name="mode7" value="0x0207"/>
     </GuidSymbol>
   </Symbols>
 </CommandTable>

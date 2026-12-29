@@ -10,7 +10,7 @@
 | Visual Studio | ar3003.CurlGeneratorVS | [Marketplace](https://marketplace.visualstudio.com/items?itemName=ar3003.CurlGeneratorVS) |
 | VS Code | ar3003.curlgenerator | [Marketplace](https://marketplace.visualstudio.com/items?itemName=ar3003.curlgenerator) |
 
-Version 1.0.2 sets the NuGet title. Some clients show the package ID. NuGet IDs are case-insensitive and another publisher owns CurlGenerator. Keep HttpRequestMessage.ToCurl in install commands, badges, package references and the publish workflow. The title change requires no migration. Both extensions remain at 1.0.0 for this release.
+Version 1.0.2 sets the NuGet title. Some clients show the package ID. NuGet IDs are case-insensitive and another publisher owns CurlGenerator. Keep HttpRequestMessage.ToCurl in install commands, badges, package references and the publish workflow. The title change requires no migration. The 1.1.0 release updates the library and both editor extensions.
 
 ## Resume an interrupted release
 
@@ -22,7 +22,7 @@ Version 1.0.2 sets the NuGet title. Some clients show the package ID. NuGet IDs 
 
 1. Update Version in src/cUrlGenerator.csproj, the changelog and README as needed. Run `./build.ps1` in PowerShell 7 on Windows. See [build requirements](README.md#build-and-test).
 2. Inspect the artifact under artifacts/ as a ZIP. Check the nuspec ID, title, version, both target frameworks, README and icon. Push the reviewed commit to main and check the Build workflow.
-3. Publish a stable GitHub release at that commit using a tag matching the version, for example `v1.0.2`. This triggers [Publish NuGet](.github/workflows/publish-nuget.yml). A normal push only runs Build.
+3. Publish a stable GitHub release at that commit using a tag matching the version, for example `v1.1.0`. This triggers [Publish NuGet](.github/workflows/publish-nuget.yml). A normal push only runs Build.
 4. The nuget environment allows release tags matching `v*`. The ar3003 NuGet Trusted Publishing policy uses ar3003/Curl-Generator, publish-nuget.yml and the nuget environment. Keep credentials out of Git.
 5. The extensions have separate Marketplace releases. A NuGet release does not update either extension.
 
@@ -32,7 +32,7 @@ Run the following in a fresh console project. Substitute the current release ver
 
 ```powershell
 dotnet package search cUrlGenerator --source https://api.nuget.org/v3/index.json
-dotnet add package HttpRequestMessage.ToCurl --version 1.0.2 --source https://api.nuget.org/v3/index.json
+dotnet add package HttpRequestMessage.ToCurl --version 1.1.0 --source https://api.nuget.org/v3/index.json
 ```
 
 Check the owner ar3003, inspect the published nuspec title and run [the example](samples/Program.cs) in the new project. Confirm the formatted POST command, README image and both Marketplace links. See [NuGet Trusted Publishing](https://learn.microsoft.com/en-us/nuget/nuget-org/trusted-publishing) for policy details.

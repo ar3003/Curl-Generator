@@ -86,7 +86,7 @@ $vs['extension.vsixmanifest'] = @"
   <Metadata>
     <Identity Id="cUrlGenerator.564cf984-10de-41d7-a583-7387ad1275ac" Version="$version" Language="en-US" Publisher="ar3003"/>
     <DisplayName>cUrlGenerator - Copy as cURL</DisplayName>
-    <Description xml:space="preserve">Copy a paused C# HttpRequestMessage as a Bash curl command. Includes C# snippets.</Description>
+    <Description xml:space="preserve">Preview requests, copy curl for Bash, PowerShell or CMD and paste curl as C#.</Description>
     <MoreInfo>https://github.com/ar3003/Curl-Generator</MoreInfo>
     <License>LICENSE.txt</License>
     <Icon>icon.png</Icon>
@@ -107,6 +107,7 @@ Write-ExtensionArchive cUrlGenerator-VisualStudio $vs
 $stage = Join-Path $PSScriptRoot 'vscode/obj/package'
 New-Item -ItemType Directory -Force $stage | Out-Null
 Copy-Item "$root/LICENSE","$root/assets/icon.png","$PSScriptRoot/README.md","$PSScriptRoot/vscode/package.json","$PSScriptRoot/vscode/extension.js","$PSScriptRoot/vscode/request.js" $stage
+Copy-Item "$PSScriptRoot/vscode/parser.js" $stage
 $snippets | ConvertTo-Json -Depth 6 | Set-Content "$stage/snippets.json"
 Push-Location $stage
 try {

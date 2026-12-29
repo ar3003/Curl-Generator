@@ -2,8 +2,8 @@
   "name": "curlgenerator",
   "displayName": "cUrlGenerator – Copy as cURL",
   "publisher": "ar3003",
-  "version": "1.0.0",
-  "description": "Copy a paused C# HttpRequestMessage as a Bash curl command. Includes four C# snippets.",
+  "version": "1.1.0",
+  "description": "Preview HTTP requests, copy curl for Bash, PowerShell or CMD and paste Bash curl as C#.",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -27,7 +27,14 @@
     "C#",
     "HttpRequestMessage"
   ],
-  "files": ["extension.js", "request.js", "snippets.json", "icon.png", "LICENSE"],
+  "files": [
+    "extension.js",
+    "request.js",
+    "snippets.json",
+    "icon.png",
+    "LICENSE",
+    "parser.js"
+  ],
   "main": "./extension.js",
   "capabilities": {
     "untrustedWorkspaces": {
@@ -65,6 +72,30 @@
         "title": "Copy as cURL (Hide Credentials)",
         "category": "cUrlGenerator",
         "enablement": "debugState == stopped && editorLangId == csharp"
+      },
+      {
+        "command": "curlgenerator.powershell",
+        "title": "Copy as cURL (PowerShell)",
+        "category": "cUrlGenerator",
+        "enablement": "debugState == stopped && editorLangId == csharp"
+      },
+      {
+        "command": "curlgenerator.cmd",
+        "title": "Copy as cURL (CMD)",
+        "category": "cUrlGenerator",
+        "enablement": "debugState == stopped && editorLangId == csharp"
+      },
+      {
+        "command": "curlgenerator.preview",
+        "title": "Preview Request",
+        "category": "cUrlGenerator",
+        "enablement": "debugState == stopped && editorLangId == csharp"
+      },
+      {
+        "command": "curlgenerator.paste",
+        "title": "Paste cURL as C#",
+        "category": "cUrlGenerator",
+        "enablement": "editorLangId == csharp && !editorReadonly"
       }
     ],
     "submenus": [
@@ -77,26 +108,50 @@
       "editor/context": [
         {
           "submenu": "curlgenerator.menu",
-          "when": "editorLangId == csharp && debugState == stopped",
+          "when": "editorLangId == csharp",
           "group": "debug@1"
         }
       ],
       "curlgenerator.menu": [
         {
           "command": "curlgenerator.pretty",
-          "group": "copy@0"
+          "group": "copy@0",
+          "when": "debugState == stopped && editorLangId == csharp"
         },
         {
           "command": "curlgenerator.compact",
-          "group": "copy@1"
+          "group": "copy@1",
+          "when": "debugState == stopped && editorLangId == csharp"
         },
         {
           "command": "curlgenerator.headers",
-          "group": "copy@2"
+          "group": "copy@2",
+          "when": "debugState == stopped && editorLangId == csharp"
         },
         {
           "command": "curlgenerator.redact",
-          "group": "copy@3"
+          "group": "copy@3",
+          "when": "debugState == stopped && editorLangId == csharp"
+        },
+        {
+          "command": "curlgenerator.powershell",
+          "group": "copy@4",
+          "when": "debugState == stopped && editorLangId == csharp"
+        },
+        {
+          "command": "curlgenerator.cmd",
+          "group": "copy@5",
+          "when": "debugState == stopped && editorLangId == csharp"
+        },
+        {
+          "command": "curlgenerator.preview",
+          "group": "copy@6",
+          "when": "debugState == stopped && editorLangId == csharp"
+        },
+        {
+          "command": "curlgenerator.paste",
+          "group": "copy@7",
+          "when": "editorLangId == csharp && !editorReadonly"
         }
       ]
     }

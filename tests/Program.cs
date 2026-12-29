@@ -40,6 +40,40 @@ internal static class Program
             Check(request.ToCurlAsync(redactHeaders: true).GetAwaiter().GetResult() == masked);
             Check(request.ToCurl().Contains("example-secret"));
         }
+        using (var message = new HttpRequestMessage(HttpMethod.Post, "https://example.org/form?a=1&b=2"))
+        {
+            message.Content = new StringContent("{\"name\":\"O'Brien $HOME\"}");
+            var ps = message.ToCurl(CurlShell.PowerShell);
+            Check(ps.Contains("O''Brien") && ps.StartsWith("curl.exe") && ps.Contains("\x60\n"));
+            var cmd = message.ToCurl(CurlShell.Cmd);
+            Check(cmd.Contains("^&") && cmd.Contains("^\n") && cmd.StartsWith("curl.exe"));
+            Check(CurlParser.ToCSharp(message.ToCurl()).Contains("O'Brien $HOME"));
+            message.Content = new FormUrlEncodedContent(new[] {
+                new System.Collections.Generic.KeyValuePair<string,string>("q", "hello world") });
+            Check(message.ToCurl().Contains("q=hello+world"));
+            var payload = new System.IO.MemoryStream(new byte[] { 1, 2, 3 });
+            message.Content = new MultipartFormDataContent
+            {
+                { new StringContent("@literal"), "note" },
+                { new StreamContent(payload), "file", "demo.bin" }
+            };
+            var form = message.ToCurl();
+            Check(form.Contains("--form-string 'note=@literal'") && form.Contains("REPLACE_WITH_FILE_PATH"));
+            Check(!form.Contains("boundary") && !message.ToCurl(false).Contains("file"));
+            Check(message.ToCurlAsync(CurlShell.Bash, filePath: _ => "my file.bin").GetAwaiter().GetResult()
+                .Contains("@\"my file.bin\"") && payload.Position == 0);
+            message.Content = new StringContent("%PATH%");
+            try { message.ToCurl(CurlShell.Cmd); throw new Exception("Unsafe CMD expansion"); }
+            catch (NotSupportedException) { }
+        }
+        Check(CurlParser.ToCSharp("curl https://example.org -d 'x=1' -d y=2").Contains("x=1&y=2"));
+        Check(CurlParser.ToCSharp("curl https://example.org -F q=test").Contains("MultipartFormDataContent"));
+        foreach (var bad in new[] { "curl https://example.org; echo x", "curl -d @file https://example.org",
+            "curl https://example.org -K file", "curl 'https://example.org", "curl $(echo x)", "curl file:///demo", "curl https://example.org -F file=@data" })
+        {
+            try { CurlParser.ToCSharp(bad); throw new Exception("Unexpected parse success"); }
+            catch (FormatException) { }
+        }
         try
         {
             CurlGenerator.ToCurl(null);

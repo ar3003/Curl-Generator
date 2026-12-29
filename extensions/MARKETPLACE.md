@@ -1,13 +1,13 @@
 # Marketplace release
 
-Publisher ID: **ar3003** · Version: **1.0.0** · Price: **Free** · License: **MIT**
+Publisher ID: **ar3003** · Version: **1.1.0** · Price: **Free** · License: **MIT**
 
 Use Windows, Visual Studio 2022 with the extension development workload, .NET SDK 10 or later, Node.js 22+ and PowerShell 7. From the repository root run `./extensions/Build.ps1`. Both packages use the version in extensions/vscode/package.json. The library version is independent.
 
 ## Verify
 
 - Run `./extensions/test/VisualStudio.ps1` to check the packaged formatter with the Visual Studio 2022 debugger and a .NET Framework 4.8 fixture.
-- Run `dotnet build extensions/test/Fixture.csproj`. In VS Code with the Microsoft C# extension installed, use `code --extensionDevelopmentPath="$PWD/extensions/vscode/obj/package" --extensionTestsPath="$PWD/extensions/test/host.js"` to check four commands against a paused .NET 10 process using a substitute clipboard.
+- Run `dotnet build extensions/test/Fixture.csproj`. In VS Code with the Microsoft C# extension installed, use `code --extensionDevelopmentPath="$PWD/extensions/vscode/obj/package" --extensionTestsPath="$PWD/extensions/test/host.js"` to check shell output, preview, paste and forms against a paused .NET 10 process using a substitute clipboard.
 - Before submission, install each VSIX in a test IDE. Debug extensions/test/Program.cs, select request in the editor and try each context menu entry. Review pasted output in a text editor. Verify the four snippet completions. Capture a screenshot using only the sample data.
 
 ## Submit separately

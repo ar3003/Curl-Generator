@@ -5,7 +5,7 @@
 [![Downloads](https://img.shields.io/nuget/dt/HttpRequestMessage.ToCurl.svg)](https://www.nuget.org/packages/HttpRequestMessage.ToCurl)
 [![MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/ar3003/Curl-Generator/blob/main/LICENSE)
 
-Turn a C# `HttpRequestMessage` into a Bash curl command. Copy it at a breakpoint or generate it in your application. Neither method sends the request.
+Convert a C# `HttpRequestMessage` to curl for Bash, PowerShell or CMD. Preview a request at a breakpoint or turn a copied Bash curl command into C# without sending a request.
 
 ![C# request.ToCurlAsync() and the equivalent GET command in Bash, shown on one line](https://raw.githubusercontent.com/ar3003/Curl-Generator/main/assets/request-to-curl.png)
 
@@ -27,7 +27,7 @@ The extensions work without adding a package or changing your application. In VS
 2. Select the variable name in your C# editor, for example `request` or `this.request`.
 3. Right-click and choose **cUrlGenerator → Copy as cURL**. Paste into a text editor to review the command before running it in Bash.
 
-Choose **Single Line** for compact output, **Without Body** for streams, forms or binary data, or **Hide Credentials** to mask common authentication headers. Body capture supports standard UTF-8 `StringContent`. See the [extension guide](https://github.com/ar3003/Curl-Generator/blob/main/extensions/README.md) for debugger requirements and limits.
+Choose **Preview Request** to inspect and edit the Bash command before copying. Use **PowerShell** or **CMD** for Windows. The original **Single Line**, **Without Body** and **Hide Credentials** commands are still available. See the [extension guide](https://github.com/ar3003/Curl-Generator/blob/main/extensions/README.md) for supported content and debugger limitations.
 
 **Before sharing** review the URL, headers and body. The default command includes credentials, and masking only covers selected headers.
 
@@ -77,7 +77,47 @@ curl --globoff -X 'POST' \
 - `request.ToCurlWithLog(Console.WriteLine)` logs the command. Authorization, cookies, query parameters and body values may contain secrets. Review them before sharing.
 - `CurlGenerator.ToCurl(request)` also works.
 
-Use absolute URLs and Bash (including Git Bash). Only headers already present on the message are visible. Client defaults, cookies and changes made later by handlers are outside this snapshot. curl computes Content-Length. Reading the body can buffer it in memory. Use UTF-8 text and skip binary or large uploads.
+Use absolute HTTP(S) URLs. Only headers already present on the message are visible. Client defaults, cookies and changes made later by handlers are outside this snapshot. curl computes Content-Length. Reading the body can buffer it in memory. Use UTF-8 text and skip binary or large uploads.
+
+## Choose a shell
+
+```csharp
+var bash = request.ToCurl(); // Existing calls still work.
+var powershell = await request.ToCurlAsync(CurlShell.PowerShell);
+var cmd = request.ToCurl(CurlShell.Cmd, pretty: false);
+```
+
+The Windows formats target `curl.exe`. Use PowerShell 7.3+ with standard native argument passing. Use interactive CMD with delayed expansion off. CMD rejects values containing `%`, `!` or line breaks. PowerShell rejects typographic single quotes and multiline values in compact mode. Use Bash for these cases. Shell and OS command length limits apply.
+
+## Paste cURL as C#
+
+In either extension, copy a Bash curl command, place the cursor inside a C# method and choose **cUrlGenerator → Paste cURL as C#**. This command works outside a debug session. It replaces the selection with code that creates a variable named `request`. Review the code for credentials and dispose the request after use.
+
+```csharp
+var code = CurlParser.ToCSharp("curl https://example.org/items -H 'X-Test: demo' -d 'id=42'");
+```
+
+The converter parses a single literal HTTP(S) command locally. It supports quoted arguments, line continuations, `-X`, `-H`, `-b` with literal cookies, `-u user:password`, inline data and simple text form fields. It ignores transport flags such as `--compressed` and `-L`. File inputs, shell substitutions and unsupported options raise a format error. The converter never runs the command.
+
+## Form bodies and file uploads
+
+`FormUrlEncodedContent` produces encoded text. For `MultipartFormDataContent`, curl builds a new boundary. Text fields use `--form-string` so a leading `@` stays literal. Named file parts use a placeholder unless you supply a trusted local path.
+
+```csharp
+using (var upload = new HttpRequestMessage(HttpMethod.Post, "https://example.org/upload"))
+{
+    var file = new ByteArrayContent(new byte[] { 1, 2, 3 });
+    upload.Content = new MultipartFormDataContent
+    {
+        { new StringContent("Quarterly report"), "title" },
+        { file, "document", "report.bin" }
+    };
+    var command = await upload.ToCurlAsync(CurlShell.Bash,
+        filePath: part => part == file ? "./report.bin" : null);
+}
+```
+
+Generation never opens the file or reads a named file stream. Replace `REPLACE_WITH_FILE_PATH` before running curl. Use a matching local file. Text fields require `StringContent`. Nested multipart, custom part headers and byte-for-byte multipart reproduction are outside this format.
 
 ## C# snippets in both extensions
 
@@ -89,8 +129,12 @@ On Windows with PowerShell 7, the .NET 10 SDK, Node.js 22+ and the Visual Studio
 
 ```powershell
 ./build.ps1
+./tests/Paste.ps1
+./tests/Shell.ps1
 dotnet run --project samples/Example.csproj
 ```
+
+The shell test requires Windows, PowerShell 7.3+, Git Bash and curl.exe. It checks synthetic requests against a loopback listener. The paste test compiles generated C# in a temporary project.
 
 The build produces the NuGet package, standalone source and both VSIX files under artifacts/. The smoke tests allow major runtime roll-forward when the target runtime is unavailable.
 

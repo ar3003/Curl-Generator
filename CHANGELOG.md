@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.0 (2026-12-29)
+
+- Add PowerShell and CMD output while preserving the original Bash methods.
+- Convert literal Bash curl commands to C# locally with CurlParser.ToCSharp.
+- Generate multipart fields and named file placeholders without consuming file streams.
+- Add request preview, paste, shell selection and form support to both editor extensions.
+
 ## 1.0.2 (2026-12-26)
 
 - Set the NuGet title to cUrlGenerator and clarify the package description and installation instructions.

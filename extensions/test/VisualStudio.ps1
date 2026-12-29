@@ -53,8 +53,16 @@ try {
         if (!$result.IsValidValue) { Write-Verbose "Evaluation failed for $expression"; return $null }
         $result.Value
     }
+    foreach ($variable in 'upload','form') {
+        $mode = [Enum]::Parse($assembly.GetType("CurlDebugger.CopyMode"), 'Pretty')
+        $command = $method.Invoke($null,@($variable,$mode,$evaluate))
+        if ($variable -eq 'upload' -and (!$command.Contains('note=@literal') -or !$command.Contains('REPLACE_WITH_FILE_PATH'))) { throw 'Multipart mismatch' }
+        if ($variable -eq 'form' -and !$command.Contains('q=hello+world')) { throw 'Form mismatch' }
+        Write-Host "Passed $variable"
+    }
     foreach ($mode in [Enum]::GetValues($assembly.GetType("CurlDebugger.CopyMode"))) {
         $command = $method.Invoke($null,@('request',$mode,$evaluate))
+        if ("$mode" -eq 'Cmd') { $command = $command.Replace('^&','&') }
         if (!$command.Contains('https://example.org/items?x=1&y=2') -or
             ($command.Contains('Bearer demo') -ne ("$mode" -ne 'Redact')) -or
             ($command.Contains('--data-raw') -ne ("$mode" -ne 'Headers')) -or
